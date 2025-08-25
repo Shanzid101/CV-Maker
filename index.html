@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Resume Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Hi, I am Shanzid.<br>Instantly create your professional CV! Just enter your information and click 'Generate Resume' to get a beautifully designed resume in seconds. It's fast, easy and completely free.</h1>
+        <div class="form-section">
+            <form id="resumeForm">
+                <h2>1. Personal Information & Profile</h2>
+                <div class="input-group">
+                    <input type="text" id="name" placeholder="Full Name" required>
+                    <input type="text" id="job-title" placeholder="Job Title (Optional)">
+                </div>
+                
+                <div class="input-group">
+                    <label for="profile-photo">Upload Profile Photo (Max 10MB):</label>
+                    <input type="file" id="profile-photo" accept="image/*">
+                </div>
+                
+                <textarea id="profile-summary" placeholder="Write a short professional summary..." rows="4" required></textarea>
+
+                <div class="optional-info-toggle">
+                    <input type="checkbox" id="add-personal-info">
+                    <label for="add-personal-info">Add More Personal Information (Optional)</label>
+                </div>
+                <div id="optional-info-fields" class="hidden-fields">
+                    <div class="input-group">
+                        <input type="text" id="father-name" placeholder="Father's Name">
+                        <input type="text" id="mother-name" placeholder="Mother's Name">
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="marital-status" placeholder="Marital Status">
+                        <input type="text" id="nationality" placeholder="Nationality">
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="blood-group" placeholder="Blood Group">
+                    </div>
+                </div>
+                
+                <h2>2. Contact Information</h2>
+                <div class="input-group">
+                    <input type="tel" id="phone" placeholder="Phone Number" required>
+                    <input type="email" id="email" placeholder="Email Address" required>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="website" placeholder="Website (Optional)">
+                    <input type="text" id="address" placeholder="Address (Optional)">
+                </div>
+
+                <h2>3. Skills (Comma separated)</h2>
+                <input type="text" id="skills" placeholder="E.g., Project Management, Teamwork, Leadership">
+
+                <h2>4. Languages (E.g., English - Fluent, French - Basic)</h2>
+                <div id="languages-container">
+                    <input type="text" class="language" placeholder="E.g., English (Fluent)">
+                </div>
+                <button type="button" id="add-language" class="btn-add">Add More Language</button>
+                
+                <h2>5. Work Experience (Title, Company, Year, Description)</h2>
+                <div id="experience-container">
+                    <div class="experience-group">
+                        <input type="text" class="exp-title" placeholder="Job Title">
+                        <input type="text" class="exp-company" placeholder="Company Name">
+                        <input type="text" class="exp-year" placeholder="Year Range (E.g., 2020-2023)">
+                        <textarea class="exp-description" placeholder="Responsibilities/Achievements (Use - for bullet points)" rows="3"></textarea>
+                    </div>
+                </div>
+                <button type="button" id="add-experience" class="btn-add">Add More Experience</button>
+
+                <h2>6. Education (Degree, School/College/University, Year, CG/GPA)</h2>
+                <div id="education-container">
+                    <div class="education-group">
+                        <input type="text" class="edu-degree" placeholder="Degree (E.g., SSC/HSC/B.Sc. in CSE)">
+                        <input type="text" class="edu-university" placeholder="School/College/University Name">
+                        <input type="text" class="edu-year" placeholder="Year/Year Range (E.g., 2018/2018-2022)">
+                        <input type="text" class="edu-gpa" placeholder="CG/GPA (E.g., 3.8/5.0)">
+                    </div>
+                </div>
+                <button type="button" id="add-education" class="btn-add">Add More Education</button>
+                
+                <h2>7. Reference</h2>
+                <textarea id="reference" placeholder="Reference Name, Title, Email, Phone..." rows="3"></textarea>
+                
+                <button type="submit" class="btn-primary">Generate Resume</button>
+            </form>
+        </div>
+
+        <div class="resume-preview" id="resume-preview" style="display: none;">
+            <div class="resume-template">
+                <div class="left-panel">
+                    <div class="profile-photo-area">
+                        <img id="cv-profile-photo" src="placeholder.png" alt="Profile Photo">
+                    </div>
+                    <div class="contact-section section">
+                        <h2>CONTACT</h2>
+                        <p><i class="fas fa-phone-alt"></i> <span id="cv-phone"></span></p>
+                        <p><i class="fas fa-envelope"></i> <span id="cv-email"></span></p>
+                        <p><i class="fas fa-map-marker-alt"></i> <span id="cv-address"></span></p>
+                        <p><i class="fas fa-globe"></i> <a href="#" id="cv-website" target="_blank"></a></p>
+                    </div>
+
+                    <div id="cv-optional-info" class="section" style="display:none;">
+                        <h2>PERSONAL DETAILS</h2>
+                        <p><strong>Father's Name:</strong> <span id="cv-father-name"></span></p>
+                        <p><strong>Mother's Name:</strong> <span id="cv-mother-name"></span></p>
+                        <p><strong>Marital Status:</strong> <span id="cv-marital-status"></span></p>
+                        <p><strong>Nationality:</strong> <span id="cv-nationality"></span></p>
+                        <p><strong>Blood Group:</strong> <span id="cv-blood-group"></span></p>
+                    </div>
+
+                    <div class="skills-section section">
+                        <h2>SKILLS</h2>
+                        <ul id="cv-skills"></ul>
+                    </div>
+                    <div class="languages-section section">
+                        <h2>LANGUAGES</h2>
+                        <ul id="cv-languages"></ul>
+                    </div>
+                    <div class="reference-section section">
+                        <h2>REFERENCE</h2>
+                        <p id="cv-reference"></p>
+                    </div>
+                </div>
+                
+                <div class="right-panel">
+                    <div class="header">
+                        <h1 id="cv-name"></h1>
+                        <h2 id="cv-job-title"></h2>
+                    </div>
+                    
+                    <div class="profile-section section">
+                        <h2><i class="fas fa-user-circle"></i> PROFILE</h2>
+                        <p id="cv-profile-summary"></p>
+                    </div>
+                    
+                    <div class="work-section section">
+                        <h2><i class="fas fa-briefcase"></i> WORK EXPERIENCE</h2>
+                        <div id="cv-experience"></div>
+                    </div>
+                    
+                    <div class="education-section section">
+                        <h2><i class="fas fa-graduation-cap"></i> EDUCATION</h2>
+                        <div id="cv-education"></div>
+                    </div>
+                </div>
+            </div>
+            <button id="download-pdf" class="btn-download">Download PDF</button>
+        </div>
+    </div>
+    
+    <footer>
+        <p>All Rights Reserved &copy; 2025 by Md Shanzid Hossain</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
